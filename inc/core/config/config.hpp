@@ -17,9 +17,9 @@ namespace core::config
     // If you change this, also update monitor_speed in platformio.ini
     constexpr uint32_t SERIAL_BAUD = 9600;
 
-    constexpr settings_t DEFAULT_SETTINGS{
+    constexpr settings_t DEFAULT_SETTINGS = {
         // Mechanical limits {lower, upper}: base, shoulder, elbow, gripper
-        { { 0, 180 }, { 40, 140 }, { 60, 160 }, { 90, 180 } },
+        { { 0, 190 }, { 40, 140 }, { 60, 160 }, { 90, 180 } },
 
         // Home pose: base, {shoulder, elbow}.
         // Do NOT use 180 on the elbow: the arm hits the end stop and the servo stalls
@@ -45,6 +45,8 @@ namespace core::config
 
         // Servo pins: base, shoulder, elbow, gripper
         { 4, 5, 6, 7 },
+
+        100, // "co" command: shoulder travel as a percentage of the elbow travel
     };
 } // namespace core::config
 

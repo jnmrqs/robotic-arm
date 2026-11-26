@@ -105,6 +105,20 @@ Sem sinal, os outros servos **não fazem força**:
 
 Juntas: `base`, `ombro`, `cotovelo`, `garra` (ou `b`, `o`, `c`, `g`).
 
+## Guia pelo Serial (`configurar`)
+
+`configurar` percorre as posições da Torre de Hanói, uma por vez. Para refazer só uma parte, use
+`configurar poses`, `configurar torres`, `configurar garra` ou `configurar niveis`.
+
+O guia **não move o braço**: posicione com os comandos de sempre e envie:
+
+- `ok`: guarda a posição atual e vai para o próximo passo.
+- `pular`: mantém o valor que já existe.
+- `voltar`: volta um passo.
+- `sair`: encerra o guia (o que já foi capturado continua valendo).
+
+No fim, envie `salvar`. Os limites e a velocidade não fazem parte do guia (veja o passo 1 abaixo).
+
 ## Passo a passo
 
 Faça nesta ordem e **sem os discos** até o passo 4.
@@ -236,8 +250,27 @@ A sequência é:
 2. Disco maior: torre 1 para torre 3.
 3. Disco menor: torre 2 para torre 3.
 
+Para executar um movimento por vez, use `hanoi 1`, `hanoi 2` e `hanoi 3`, nessa ordem. Cada um tem a
+sua contagem, termina na posição inicial e espera os discos onde o movimento anterior os deixou. O
+braço não confere onde os discos estão.
+
 Depois de um `parar`, o braço fica onde está e continua energizado. Antes de enviar `inicio` ou
 `hanoi`, confira se o caminho está livre e recoloque os discos na torre 1.
+
+## Regular a compensação do `co`
+
+O comando `co140` leva o cotovelo a 140° e move o ombro no sentido contrário. `co.comp` define quanto
+o ombro anda, em porcentagem do que o cotovelo anda: com 100 os dois andam igual; com 90, o
+cotovelo anda 10° e o ombro 9°.
+
+1. Vá para uma posição de partida e faça um movimento grande o bastante para ver o erro, ex.: `co150`.
+2. Se o ombro compensou demais, diminua: `set co.comp 90`. Se compensou de menos, aumente:
+   `set co.comp 110`.
+3. Volte à mesma posição de partida e repita até ficar certo.
+4. Grave com `salvar`.
+
+Muitos movimentos pequenos seguidos acumulam arredondamento. Compare sempre com movimentos a partir
+da mesma posição.
 
 ## Executar automaticamente ao ligar
 
@@ -270,6 +303,7 @@ Para desativar: `set auto 0` e `salvar`. A contagem pode ser aumentada, por exem
 | `pausa.partida` | Pausa após ligar os servos (ms) | 0 a 10000 |
 | `pausa.seguranca` | Contagem antes da sequência (ms) | 1000 a 30000 |
 | `auto` | Executa a sequência ao ligar | 0 ou 1 |
+| `co.comp` | Compensação do ombro no `co` (%) | 0 a 200 |
 | `pino.base`, `pino.ombro`, `pino.cotovelo`, `pino.garra` | Pino de cada servo (vale após reiniciar) | 2 a 13, A0 a A5 |
 
 ## Problemas comuns

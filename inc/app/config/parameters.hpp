@@ -16,7 +16,8 @@ namespace app::config
         angle,
         milliseconds,
         flag,
-        pin
+        pin,
+        percent
     };
 
     struct parameter_t

@@ -13,7 +13,7 @@ namespace core::config
     {
         inline constexpr int      ADDRESS = 0;
         inline constexpr uint16_t MAGIC   = 0xB4A1;
-        inline constexpr uint8_t  VERSION = 2;
+        inline constexpr uint8_t  VERSION = 3;
 
         /*! Layout of what is written to the EEPROM. */
         struct record_t

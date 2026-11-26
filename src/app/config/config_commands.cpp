@@ -1,8 +1,10 @@
 #include "app/config/config_commands.hpp"
 
 #include <Arduino.h>
+#include <string.h>
 
 #include "app/config/parameters.hpp"
+#include "app/menu/ui.hpp"
 #include "core/config/settings_store.hpp"
 #include "core/config/config.hpp"
 
@@ -10,6 +12,8 @@ namespace app::config
 {
     namespace
     {
+        namespace ui = app::menu::ui;
+
         /*! Pins may be written as numbers or as analog names, e.g. "a0". */
         bool parse_value( const char *word, parameter_type_t type, long &value )
         {
@@ -31,8 +35,9 @@ namespace app::config
 
         void print_parameter( const parameter_t &parameter, uint16_t value )
         {
-            Serial.print( parameter.name );
-            Serial.print( '=' );
+            Serial.print( F( "  " ) );
+            ui::pad( Serial.print( parameter.name ), 18 );
+            Serial.print( F( "= " ) );
 
             if ( parameter.type == parameter_type_t::pin && value >= A0 )
             {
@@ -51,22 +56,23 @@ namespace app::config
             if ( args.first == nullptr || !parameters::find( args.first, parameter ) ||
                  !parse_value( args.second, parameter.type, value ) )
             {
-                Serial.println( F( "Uso: set <nome> <valor>. Veja os nomes com: listar" ) );
+                ui::error( F( "Uso: set <nome> <valor>. Veja os nomes com: listar" ) );
                 return;
             }
 
             const bool is_pin = parameter.type == parameter_type_t::pin;
             if ( !parameters::write( settings, parameter, value ) )
             {
-                Serial.println( is_pin ? F( "Pino invalido ou em uso. Use 2 a 13 ou A0 a A5" )
-                                       : F( "Valor fora da faixa (ou min maior que max)" ) );
+                ui::error( is_pin ? F( "Pino invalido ou em uso. Use 2 a 13 ou A0 a A5" )
+                                  : F( "Valor fora da faixa (ou min maior que max)" ) );
                 return;
             }
 
+            ui::ok( F( "Alterado. Use salvar para gravar" ) );
             print_parameter( parameter, parameters::read( settings, parameter ) );
             if ( is_pin )
             {
-                Serial.println( F( "Vale apos: salvar e reiniciar a placa" ) );
+                ui::warn( F( "Vale apos: salvar e reiniciar a placa" ) );
             }
         }
 
@@ -142,11 +148,32 @@ namespace app::config
         {
             if ( capture_target( settings, args, arm ) )
             {
-                Serial.println( F( "Capturado. Use salvar para gravar" ) );
+                ui::ok( F( "Capturado. Use salvar para gravar" ) );
                 return;
             }
 
-            Serial.println( F( "Uso: capturar torre 1-3 | nivel 0-1 | elevado | inicial | aberta | fechada" ) );
+            ui::error( F( "Uso: capturar torre 1-3 | nivel 0-1 | elevado | inicial | aberta | fechada" ) );
+        }
+
+        // A title goes before the first parameter of each group in the table
+        void print_group_title( const char *name )
+        {
+            if ( strcmp_P( name, PSTR( "base.min" ) ) == 0 )
+            {
+                ui::title( F( "LIMITES" ) );
+            }
+            else if ( strcmp_P( name, PSTR( "inicial.base" ) ) == 0 )
+            {
+                ui::title( F( "POSICOES" ) );
+            }
+            else if ( strcmp_P( name, PSTR( "vel" ) ) == 0 )
+            {
+                ui::title( F( "AJUSTES" ) );
+            }
+            else if ( strcmp_P( name, PSTR( "pino.base" ) ) == 0 )
+            {
+                ui::title( F( "PINOS" ) );
+            }
         }
 
         void print_parameters( const core::config::settings_t &settings )
@@ -154,6 +181,7 @@ namespace app::config
             for ( uint8_t i = 0; i < parameters::count( ); ++i )
             {
                 const parameter_t parameter = parameters::at( i );
+                print_group_title( parameter.name );
                 print_parameter( parameter, parameters::read( settings, parameter ) );
             }
         }
@@ -191,21 +219,27 @@ namespace app::config
             case config_command_t::save:
             {
                 core::config::settings_store::save( settings );
-                Serial.println( F( "Salvo na EEPROM" ) );
+                ui::ok( F( "Salvo na EEPROM" ) );
             }
             break;
 
             case config_command_t::load:
             {
-                Serial.println( core::config::settings_store::load( settings ) ? F( "Configuracao carregada" )
-                                                                               : F( "Nada salvo na EEPROM" ) );
+                if ( core::config::settings_store::load( settings ) )
+                {
+                    ui::ok( F( "Configuracao carregada" ) );
+                }
+                else
+                {
+                    ui::warn( F( "Nada salvo na EEPROM" ) );
+                }
             }
             break;
 
             case config_command_t::restore_defaults:
             {
                 settings = core::config::DEFAULT_SETTINGS;
-                Serial.println( F( "Padrao restaurado. Use salvar para gravar" ) );
+                ui::ok( F( "Padrao restaurado. Use salvar para gravar" ) );
             }
             break;
         }

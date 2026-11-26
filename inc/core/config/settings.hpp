@@ -85,6 +85,7 @@ namespace core::config
         uint16_t    safety_delay_ms;
         bool        auto_start;
         uint8_t     pins[ JOINT_COUNT ]; // only applied on startup
+        uint8_t     coupling_percent;    // shoulder travel per elbow travel in "co", 100 = equal
     };
 } // namespace core::config
 

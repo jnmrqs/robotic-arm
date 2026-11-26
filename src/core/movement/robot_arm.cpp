@@ -71,6 +71,64 @@ namespace core::movement
         this->last_move_ms = millis( );
     }
 
+    void robot_arm::move_elbow_and_shoulder( int elbow_target )
+    {
+        if ( this->guard.is_stopped( ) )
+        {
+            return;
+        }
+
+        servo_joint &shoulder = this->joints[ core::config::index_of( core::config::joint_id_t::shoulder ) ];
+        servo_joint &elbow    = this->joints[ core::config::index_of( core::config::joint_id_t::elbow ) ];
+
+        const core::config::range_t &shoulder_limits =
+            this->settings.limits[ core::config::index_of( core::config::joint_id_t::shoulder ) ];
+        const core::config::range_t &elbow_limits =
+            this->settings.limits[ core::config::index_of( core::config::joint_id_t::elbow ) ];
+
+        // Positive travel raises the elbow angle and lowers the shoulder's. Zero is always
+        // allowed, even if a joint is outside limits that were changed at runtime.
+        const int wanted    = elbow_target - elbow.angle( );
+        const int direction = wanted > 0 ? 1 : -1;
+
+        const int elbow_room =
+            max( wanted > 0 ? elbow_limits.upper - elbow.angle( ) : elbow.angle( ) - elbow_limits.lower, 0 );
+        const int shoulder_room = max(
+            wanted > 0 ? shoulder.angle( ) - shoulder_limits.lower : shoulder_limits.upper - shoulder.angle( ), 0 );
+
+        // long: degrees times percent does not fit in the 16-bit int
+        const long percent      = this->settings.coupling_percent;
+        long       elbow_travel = min( abs( wanted ), elbow_room );
+        if ( percent > 0 )
+        {
+            elbow_travel = min( elbow_travel, shoulder_room * 100L / percent );
+        }
+
+        const long shoulder_travel = ( elbow_travel * percent + 50 ) / 100; // rounded
+        const long steps           = max( elbow_travel, shoulder_travel );
+
+        shoulder.hold( );
+        elbow.hold( );
+
+        // The longer travel moves on every step, the shorter one is spread evenly over them
+        for ( long i = 1; i <= steps && !this->guard.is_stopped( ); ++i )
+        {
+            if ( i * elbow_travel / steps != ( i - 1 ) * elbow_travel / steps )
+            {
+                elbow.step( direction );
+            }
+
+            if ( i * shoulder_travel / steps != ( i - 1 ) * shoulder_travel / steps )
+            {
+                shoulder.step( -direction );
+            }
+
+            this->guard.wait( this->settings.ms_per_degree );
+        }
+
+        this->last_move_ms = millis( );
+    }
+
     bool robot_arm::is_stopped( ) const
     {
         return this->guard.is_stopped( );

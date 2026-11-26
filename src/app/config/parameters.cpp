@@ -14,6 +14,8 @@ namespace app::config
 
 #define FLAG( name, field ) { name, offsetof( core::config::settings_t, field ), parameter_type_t::flag, 0, 1 }
 
+#define PERCENT( name, field ) { name, offsetof( core::config::settings_t, field ), parameter_type_t::percent, 0, 200 }
+
 // D2 to D13 and A0 to A5 (14 to 19). D0/D1 are the serial port, A6/A7 are input only
 #define PIN( name, field ) { name, offsetof( core::config::settings_t, field ), parameter_type_t::pin, 2, A5 }
 
@@ -48,6 +50,7 @@ namespace app::config
             TIME( "pausa.partida", startup_delay_ms, 0, 10000 ),
             TIME( "pausa.seguranca", safety_delay_ms, 1000, 30000 ),
             FLAG( "auto", auto_start ),
+            PERCENT( "co.comp", coupling_percent ),
             PIN( "pino.base", pins[ 0 ] ),
             PIN( "pino.ombro", pins[ 1 ] ),
             PIN( "pino.cotovelo", pins[ 2 ] ),

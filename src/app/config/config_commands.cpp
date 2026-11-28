@@ -106,12 +106,15 @@ namespace app::config
 
                 case capture_target_t::level:
                 {
-                    if ( !has_number || number < 0 || number >= core::config::LEVEL_COUNT )
+                    long level = 0;
+                    if ( !has_number || number < 1 || number > core::config::TOWER_COUNT ||
+                         !app::menu::parse_number( args.third, level ) || level < 0 ||
+                         level >= core::config::LEVEL_COUNT )
                     {
                         return false;
                     }
 
-                    settings.levels[ number ] = pose;
+                    settings.levels[ number - 1 ][ level ] = pose;
                 }
                 break;
 
@@ -152,7 +155,7 @@ namespace app::config
                 return;
             }
 
-            ui::error( F( "Uso: capturar torre 1-3 | nivel 0-1 | elevado | inicial | aberta | fechada" ) );
+            ui::error( F( "Uso: capturar torre 1-3 | nivel 1-3 0-1 | elevado | inicial | aberta | fechada" ) );
         }
 
         // A title goes before the first parameter of each group in the table

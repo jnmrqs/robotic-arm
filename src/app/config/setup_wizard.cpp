@@ -27,20 +27,25 @@ namespace app::config
             part_t part;
             char   target[ 8 ]; // arguments of the "capturar" command
             char   number[ 2 ];
+            char   level[ 2 ];
             char   hint[ 56 ];
         };
 
         // Steps of the same part must stay together
         const step_t STEPS[] PROGMEM = {
-            { part_t::poses, "elevado", "", "Braco erguido, por cima das torres e dos discos" },
-            { part_t::poses, "inicial", "", "Posicao de repouso, sem encostar em nada" },
-            { part_t::towers, "torre", "1", "Braco erguido, base alinhada com a torre 1" },
-            { part_t::towers, "torre", "2", "Braco erguido, base alinhada com a torre 2" },
-            { part_t::towers, "torre", "3", "Braco erguido, base alinhada com a torre 3" },
-            { part_t::gripper, "aberta", "", "Garra aberta o bastante para passar pelo disco" },
-            { part_t::gripper, "fechada", "", "Garra segurando o disco, sem forcar" },
-            { part_t::levels, "nivel", "0", "Na altura do disco de baixo (cotovelo, depois ombro)" },
-            { part_t::levels, "nivel", "1", "Na altura do disco de cima (cotovelo, depois ombro)" },
+            { part_t::poses, "elevado", "", "", "Braco erguido, por cima das torres e dos discos" },
+            { part_t::poses, "inicial", "", "", "Posicao de repouso, sem encostar em nada" },
+            { part_t::towers, "torre", "1", "", "Braco erguido, base alinhada com a torre 1" },
+            { part_t::towers, "torre", "2", "", "Braco erguido, base alinhada com a torre 2" },
+            { part_t::towers, "torre", "3", "", "Braco erguido, base alinhada com a torre 3" },
+            { part_t::gripper, "aberta", "", "", "Garra aberta o bastante para passar pelo disco" },
+            { part_t::gripper, "fechada", "", "", "Garra segurando o disco, sem forcar" },
+            { part_t::levels, "nivel", "1", "0", "Torre 1, disco de baixo (cotovelo, depois ombro)" },
+            { part_t::levels, "nivel", "1", "1", "Torre 1, disco de cima (cotovelo, depois ombro)" },
+            { part_t::levels, "nivel", "2", "0", "Torre 2, disco de baixo (cotovelo, depois ombro)" },
+            { part_t::levels, "nivel", "2", "1", "Torre 2, disco de cima (cotovelo, depois ombro)" },
+            { part_t::levels, "nivel", "3", "0", "Torre 3, disco de baixo (cotovelo, depois ombro)" },
+            { part_t::levels, "nivel", "3", "1", "Torre 3, disco de cima (cotovelo, depois ombro)" },
         };
 
         constexpr uint8_t STEP_COUNT = sizeof( STEPS ) / sizeof( STEPS[ 0 ] );
@@ -140,7 +145,7 @@ namespace app::config
     {
         const step_t step = step_at( this->current );
 
-        if ( run_config_command( "capturar", { step.target, step.number }, this->settings, this->arm ) )
+        if ( run_config_command( "capturar", { step.target, step.number, step.level }, this->settings, this->arm ) )
         {
             advance( );
         }
@@ -170,7 +175,9 @@ namespace app::config
         Serial.print( F( ": " ) );
         Serial.print( step.target );
         Serial.print( ' ' );
-        Serial.println( step.number );
+        Serial.print( step.number );
+        Serial.print( ' ' );
+        Serial.println( step.level );
         Serial.print( F( "  " ) );
         Serial.println( step.hint );
     }

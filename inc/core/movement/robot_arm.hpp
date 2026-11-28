@@ -52,7 +52,7 @@ namespace core::movement
         void move_gripper( uint8_t angle );
         void raise( );                                   // up and retracted, safe to rotate
         void go_to_tower( core::config::tower_t tower ); // rotates the base with the arm raised
-        void lower_to( core::config::level_t level );    // extends and lowers to the level
+        void lower_to( core::config::disk_position_t position ); // extends and lowers to the disk
         void pick_disk( core::config::disk_position_t position );
         void place_disk( core::config::disk_position_t position );
 

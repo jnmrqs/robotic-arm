@@ -34,8 +34,12 @@ namespace core::config
         // Base angle of towers 1, 2 and 3
         { 160, 90, 20 },
 
-        // {shoulder, elbow} needed to reach a disk: level 0 (bottom), level 1 (top)
-        { { 100, 115 }, { 90, 125 } },
+        // {shoulder, elbow} needed to reach a disk, per tower: level 0 (bottom), level 1 (top)
+        {
+            { { 100, 115 }, { 90, 125 } }, // tower 1
+            { { 100, 115 }, { 90, 125 } }, // tower 2
+            { { 100, 115 }, { 90, 125 } }, // tower 3
+        },
 
         15,    // ms per degree: lower is faster
         300,   // pause after opening or closing the gripper (ms)

@@ -28,8 +28,9 @@ namespace app::menu
             Serial.println( F( "  set <nome> <valor>     altera um item" ) );
             Serial.println( F( "  set co.comp <%>        ombro no co (100=igual)" ) );
             Serial.println( F( "  capturar <alvo>        guarda a posicao atual:" ) );
-            Serial.println( F( "      torre 1-3, nivel 0-1, elevado," ) );
-            Serial.println( F( "      inicial, aberta, fechada" ) );
+            Serial.println( F( "      torre 1-3, elevado," ) );
+            Serial.println( F( "      inicial, aberta, fechada," ) );
+            Serial.println( F( "      nivel <torre 1-3> <nivel 0-1>" ) );
             Serial.println( F( "  salvar | carregar      grava ou le a EEPROM" ) );
             Serial.println( F( "  padrao                 valores de fabrica" ) );
             ui::title( F( "OPERAR" ) );
@@ -60,7 +61,8 @@ namespace app::menu
 
         const char       *first  = strtok_r( nullptr, " ", &state );
         const char       *second = strtok_r( nullptr, " ", &state );
-        const arguments_t args{ first, second };
+        const char       *third  = strtok_r( nullptr, " ", &state );
+        const arguments_t args{ first, second, third };
 
         this->arm.clear_stop( ); // a new command re-enables motion
 

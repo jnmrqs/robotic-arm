@@ -78,7 +78,7 @@ namespace core::config
         uint8_t     gripper_closed;
         arm_pose_t  raised;
         uint8_t     towers[ TOWER_COUNT ];
-        arm_pose_t  levels[ LEVEL_COUNT ];
+        arm_pose_t  levels[ TOWER_COUNT ][ LEVEL_COUNT ]; // per tower: they are not equally far
         uint16_t    ms_per_degree;
         uint16_t    gripper_delay_ms;
         uint16_t    startup_delay_ms;

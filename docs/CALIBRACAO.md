@@ -207,22 +207,32 @@ Não continue fechando depois que o disco estiver preso: o servo fica forçando 
 - **Nível 0:** altura do disco de baixo.
 - **Nível 1:** altura de um disco em cima de outro.
 
-Os mesmos ângulos de ombro e cotovelo valem para as três torres.
+Os pinos não ficam à mesma distância do eixo do braço, então **cada torre tem os seus níveis**: são
+6 poses de ombro e cotovelo. O comando é `capturar nivel <torre> <nivel>`.
+
+Posições dos pinos na base de 22 x 29,5, a partir do canto inferior esquerdo, no formato (x; y),
+com x ao longo do lado de 29,5:
+
+| Torre | Posição |
+|-------|---------|
+| 1 | (2,3; 8) |
+| 2 | (15; 18) |
+| 3 | (27,3; 3) |
 
 Posicione a base em uma torre, vá para a pose elevada e desça **primeiro o cotovelo, depois o
-ombro**, que é a ordem usada pela sequência automática:
+ombro**, que é a ordem usada pela sequência automática. Os ângulos abaixo são só um exemplo:
 
 ```
 mover cotovelo 115
 mover ombro 100
-capturar nivel 0
+capturar nivel 1 0
 ```
 
-Volte para a pose elevada (primeiro o ombro, depois o cotovelo), coloque o segundo disco e repita
-para `capturar nivel 1`.
+Volte para a pose elevada (primeiro o ombro, depois o cotovelo), coloque o segundo disco e capture
+`capturar nivel 1 1`. Repita nas torres 2 e 3.
 
-Confira os níveis nas três torres. Se uma delas não alinhar, ajuste a posição física da torre ou o
-ângulo da base.
+Quem já tinha os níveis gravados não os perde: eles são copiados para as três torres, e basta
+recapturar as que não alinharem.
 
 ### 7. Gravar
 
@@ -296,8 +306,8 @@ Para desativar: `set auto 0` e `salvar`. A contagem pode ser aumentada, por exem
 | `garra.aberta`, `garra.fechada` | Posições da garra | 0 a 180 |
 | `elevado.ombro`, `elevado.cotovelo` | Pose elevada | 0 a 180 |
 | `torre1`, `torre2`, `torre3` | Ângulo da base em cada torre | 0 a 180 |
-| `nivel0.ombro`, `nivel0.cotovelo` | Altura do disco de baixo | 0 a 180 |
-| `nivel1.ombro`, `nivel1.cotovelo` | Altura do disco de cima | 0 a 180 |
+| `t1.n0.ombro`, `t1.n0.cotovelo` | Torre 1, disco de baixo (idem `t2`, `t3`) | 0 a 180 |
+| `t1.n1.ombro`, `t1.n1.cotovelo` | Torre 1, disco de cima (idem `t2`, `t3`) | 0 a 180 |
 | `vel` | Milissegundos por grau (maior = mais lento) | 1 a 100 |
 | `pausa.garra` | Pausa após abrir ou fechar (ms) | 0 a 5000 |
 | `pausa.partida` | Pausa após ligar os servos (ms) | 0 a 10000 |

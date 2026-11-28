@@ -178,9 +178,10 @@ namespace core::movement
         move_joint( core::config::joint_id_t::base, this->settings.towers[ core::config::index_of( tower ) ] );
     }
 
-    void robot_arm::lower_to( core::config::level_t level )
+    void robot_arm::lower_to( core::config::disk_position_t position )
     {
-        const core::config::arm_pose_t &pose = this->settings.levels[ core::config::index_of( level ) ];
+        const core::config::arm_pose_t &pose =
+            this->settings.levels[ core::config::index_of( position.tower ) ][ core::config::index_of( position.level ) ];
         move_joint( core::config::joint_id_t::elbow, pose.elbow );
         move_joint( core::config::joint_id_t::shoulder, pose.shoulder );
     }
@@ -189,7 +190,7 @@ namespace core::movement
     {
         go_to_tower( position.tower );
         open_gripper( );
-        lower_to( position.level );
+        lower_to( position );
         close_gripper( );
         raise( );
     }
@@ -197,7 +198,7 @@ namespace core::movement
     void robot_arm::place_disk( core::config::disk_position_t position )
     {
         go_to_tower( position.tower );
-        lower_to( position.level );
+        lower_to( position );
         open_gripper( );
         raise( );
     }

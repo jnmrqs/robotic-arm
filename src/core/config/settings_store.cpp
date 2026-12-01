@@ -85,7 +85,37 @@ namespace core::config
             settings.auto_start       = old.auto_start;
             memcpy( settings.pins, old.pins, sizeof( old.pins ) );
             settings.coupling_percent = version == 2 ? DEFAULT_SETTINGS.coupling_percent : old.coupling_percent;
+            for ( arm_pose_t &pose : settings.above )
+            {
+                pose = old.raised;
+            }
 
+            return true;
+        }
+
+        // Version 4 is the current layout without the poses above the pins. They start at the
+        // raised pose, which keeps the old behavior: retract right after picking.
+        bool load_version_4( settings_t &settings )
+        {
+            constexpr size_t size    = offsetof( settings_t, above );
+            const int        address = settings_store::ADDRESS + offsetof( settings_store::record_t, settings );
+
+            settings_t old;
+            EEPROM.get( address, old );
+
+            uint16_t saved_checksum = 0;
+            EEPROM.get( address + size, saved_checksum );
+            if ( saved_checksum != checksum_of( &old, size ) )
+            {
+                return false;
+            }
+
+            for ( arm_pose_t &pose : old.above )
+            {
+                pose = old.raised;
+            }
+
+            settings = old;
             return true;
         }
     } // namespace
@@ -100,6 +130,11 @@ namespace core::config
             if ( record.magic != MAGIC )
             {
                 return false;
+            }
+
+            if ( record.version == 4 )
+            {
+                return load_version_4( settings );
             }
 
             if ( record.version != VERSION )

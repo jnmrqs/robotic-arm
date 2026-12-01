@@ -51,6 +51,10 @@ namespace core::config
         { 4, 5, 6, 7 },
 
         100, // "co" command: shoulder travel as a percentage of the elbow travel
+
+        // {shoulder, elbow} right above each pin after picking a disk. Equal to the raised pose
+        // until calibrated, so the arm retracts right away
+        { { 70, 130 }, { 70, 130 }, { 70, 130 } },
     };
 } // namespace core::config
 

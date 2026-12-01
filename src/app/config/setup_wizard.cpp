@@ -17,10 +17,11 @@ namespace app::config
             poses,
             towers,
             gripper,
-            levels
+            levels,
+            above
         };
 
-        const char *const PART_NAMES[] = { "poses", "torres", "garra", "niveis" };
+        const char *const PART_NAMES[] = { "poses", "torres", "garra", "niveis", "acima" };
 
         struct step_t
         {
@@ -42,10 +43,13 @@ namespace app::config
             { part_t::gripper, "fechada", "", "", "Garra segurando o disco, sem forcar" },
             { part_t::levels, "nivel", "1", "0", "Torre 1, disco de baixo (cotovelo, depois ombro)" },
             { part_t::levels, "nivel", "1", "1", "Torre 1, disco de cima (cotovelo, depois ombro)" },
-            { part_t::levels, "nivel", "2", "0", "Torre 2, disco de baixo (cotovelo, depois ombro)" },
-            { part_t::levels, "nivel", "2", "1", "Torre 2, disco de cima (cotovelo, depois ombro)" },
+            { part_t::levels, "nivel", "2", "0", "Torre 2, onde o hanoi 3 pega (cotovelo, depois ombro)" },
+            { part_t::levels, "nivel", "2", "1", "Torre 2, onde o hanoi 1 larga (cotovelo, depois ombro)" },
             { part_t::levels, "nivel", "3", "0", "Torre 3, disco de baixo (cotovelo, depois ombro)" },
             { part_t::levels, "nivel", "3", "1", "Torre 3, disco de cima (cotovelo, depois ombro)" },
+            { part_t::above, "acima", "1", "", "Torre 1, disco fora do pino (ombro, depois cotovelo)" },
+            { part_t::above, "acima", "2", "", "Torre 2, disco fora do pino (ombro, depois cotovelo)" },
+            { part_t::above, "acima", "3", "", "Torre 3, disco fora do pino (ombro, depois cotovelo)" },
         };
 
         constexpr uint8_t STEP_COUNT = sizeof( STEPS ) / sizeof( STEPS[ 0 ] );
@@ -115,7 +119,7 @@ namespace app::config
             part_t part;
             if ( !app::menu::find_word( part_name, PART_NAMES, part ) )
             {
-                ui::error( F( "Uso: configurar [poses | torres | garra | niveis]" ) );
+                ui::error( F( "Uso: configurar [poses | torres | garra | niveis | acima]" ) );
                 return;
             }
 

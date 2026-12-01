@@ -86,6 +86,7 @@ namespace core::config
         bool        auto_start;
         uint8_t     pins[ JOINT_COUNT ]; // only applied on startup
         uint8_t     coupling_percent;    // shoulder travel per elbow travel in "co", 100 = equal
+        arm_pose_t  above[ TOWER_COUNT ]; // per tower: holding a disk just lifted off the pin
     };
 } // namespace core::config
 

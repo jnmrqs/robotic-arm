@@ -108,7 +108,7 @@ Juntas: `base`, `ombro`, `cotovelo`, `garra` (ou `b`, `o`, `c`, `g`).
 ## Guia pelo Serial (`configurar`)
 
 `configurar` percorre as posições da Torre de Hanói, uma por vez. Para refazer só uma parte, use
-`configurar poses`, `configurar torres`, `configurar garra` ou `configurar niveis`.
+`configurar poses`, `configurar torres`, `configurar garra`, `configurar niveis` ou `configurar acima`.
 
 O guia **não move o braço**: posicione com os comandos de sempre e envie:
 
@@ -231,6 +231,30 @@ capturar nivel 1 0
 Volte para a pose elevada (primeiro o ombro, depois o cotovelo), coloque o segundo disco e capture
 `capturar nivel 1 1`. Repita nas torres 2 e 3.
 
+Na **torre 2** os níveis têm outro significado, porque ela só recebe o disco menor:
+
+- **Nível 0** (`capturar nivel 2 0`): onde o `hanoi 3` pega o disco.
+- **Nível 1** (`capturar nivel 2 1`): onde o `hanoi 1` larga o disco.
+
+Capture os dois com o disco menor sozinho no pino da torre 2.
+
+### 6b. Acima do pino
+
+Depois de pegar um disco, o braço sobe e **fica no alto do pino**, com o disco já fora dele. Só
+então recua para a pose elevada e gira a base. Cada torre tem a sua pose: `capturar acima <torre>`.
+
+Desça até um nível da torre, feche a garra no disco e suba **primeiro o ombro, depois o cotovelo**,
+que é a ordem usada pela sequência automática, até o disco sair do pino:
+
+```
+mover ombro 85
+mover cotovelo 120
+capturar acima 1
+```
+
+Repita nas torres 2 e 3, ou use `configurar acima`. Sem calibrar, a pose acima do pino é igual à
+pose elevada, e o braço recua logo depois de pegar o disco, como antes.
+
 Quem já tinha os níveis gravados não os perde: eles são copiados para as três torres, e basta
 recapturar as que não alinharem.
 
@@ -308,6 +332,8 @@ Para desativar: `set auto 0` e `salvar`. A contagem pode ser aumentada, por exem
 | `torre1`, `torre2`, `torre3` | Ângulo da base em cada torre | 0 a 180 |
 | `t1.n0.ombro`, `t1.n0.cotovelo` | Torre 1, disco de baixo (idem `t2`, `t3`) | 0 a 180 |
 | `t1.n1.ombro`, `t1.n1.cotovelo` | Torre 1, disco de cima (idem `t2`, `t3`) | 0 a 180 |
+| `t1.acima.ombro`, `t1.acima.cotovelo` | Torre 1, acima do pino após pegar o disco (idem `t2`, `t3`) | 0 a 180 |
+| `t2.n0.*`, `t2.n1.*` | Torre 2: onde o `hanoi 3` pega (`n0`) e onde o `hanoi 1` larga (`n1`) | 0 a 180 |
 | `vel` | Milissegundos por grau (maior = mais lento) | 1 a 100 |
 | `pausa.garra` | Pausa após abrir ou fechar (ms) | 0 a 5000 |
 | `pausa.partida` | Pausa após ligar os servos (ms) | 0 a 10000 |

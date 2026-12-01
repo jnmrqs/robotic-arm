@@ -23,14 +23,15 @@ namespace app::menu
             Serial.println( F( "          (ou b, o, c, g)" ) );
             ui::title( F( "CONFIGURAR" ) );
             Serial.println( F( "  configurar [parte]     guia da Torre de Hanoi:" ) );
-            Serial.println( F( "      poses, torres, garra, niveis" ) );
+            Serial.println( F( "      poses, torres, garra, niveis, acima" ) );
             Serial.println( F( "  listar                 mostra tudo" ) );
             Serial.println( F( "  set <nome> <valor>     altera um item" ) );
             Serial.println( F( "  set co.comp <%>        ombro no co (100=igual)" ) );
             Serial.println( F( "  capturar <alvo>        guarda a posicao atual:" ) );
             Serial.println( F( "      torre 1-3, elevado," ) );
             Serial.println( F( "      inicial, aberta, fechada," ) );
-            Serial.println( F( "      nivel <torre 1-3> <nivel 0-1>" ) );
+            Serial.println( F( "      nivel <torre 1-3> <nivel 0-1>," ) );
+            Serial.println( F( "      acima <torre 1-3>" ) );
             Serial.println( F( "  salvar | carregar      grava ou le a EEPROM" ) );
             Serial.println( F( "  padrao                 valores de fabrica" ) );
             ui::title( F( "OPERAR" ) );

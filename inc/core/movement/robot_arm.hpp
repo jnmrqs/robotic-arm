@@ -53,6 +53,7 @@ namespace core::movement
         void raise( );                                   // up and retracted, safe to rotate
         void go_to_tower( core::config::tower_t tower ); // rotates the base with the arm raised
         void lower_to( core::config::disk_position_t position ); // extends and lowers to the disk
+        void lift_above( core::config::tower_t tower );          // lifts the disk off the pin
         void pick_disk( core::config::disk_position_t position );
         void place_disk( core::config::disk_position_t position );
 

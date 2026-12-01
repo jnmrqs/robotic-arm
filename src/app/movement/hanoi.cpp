@@ -30,15 +30,15 @@ namespace app::movement
         };
 
         constexpr disk_move_t SOLUTION[ HANOI_MOVES ] = {
-            // Small disk: Tower 1 (top) -> Tower 2 (bottom)
+            // Small disk: Tower 1 (top) -> Tower 2 (level 1: where move 1 drops it)
             { { core::config::tower_t::first, core::config::level_t::top },
-              { core::config::tower_t::second, core::config::level_t::bottom } },
+              { core::config::tower_t::second, core::config::level_t::top } },
 
             // Large disk: Tower 1 (bottom) -> Tower 3 (bottom)
             { { core::config::tower_t::first, core::config::level_t::bottom },
               { core::config::tower_t::third, core::config::level_t::bottom } },
 
-            // Small disk: Tower 2 (bottom) -> Tower 3 (on the large one)
+            // Small disk: Tower 2 (level 0: where move 3 picks it up) -> Tower 3 (on the large one)
             { { core::config::tower_t::second, core::config::level_t::bottom },
               { core::config::tower_t::third, core::config::level_t::top } },
         };

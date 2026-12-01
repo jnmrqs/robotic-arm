@@ -186,12 +186,21 @@ namespace core::movement
         move_joint( core::config::joint_id_t::shoulder, pose.shoulder );
     }
 
+    // Reverse order of lower_to(): the shoulder lifts the disk first, then the elbow
+    void robot_arm::lift_above( core::config::tower_t tower )
+    {
+        const core::config::arm_pose_t &pose = this->settings.above[ core::config::index_of( tower ) ];
+        move_joint( core::config::joint_id_t::shoulder, pose.shoulder );
+        move_joint( core::config::joint_id_t::elbow, pose.elbow );
+    }
+
     void robot_arm::pick_disk( core::config::disk_position_t position )
     {
         go_to_tower( position.tower );
         open_gripper( );
         lower_to( position );
         close_gripper( );
+        lift_above( position.tower );
         raise( );
     }
 

@@ -18,13 +18,14 @@ namespace app::config
     {
         tower,
         level,
+        above,
         raised,
         home,
         gripper_open,
         gripper_closed
     };
 
-    inline constexpr const char *CAPTURE_TARGETS[] = { "torre", "nivel", "elevado", "inicial", "aberta", "fechada" };
+    inline constexpr const char *CAPTURE_TARGETS[] = { "torre", "nivel", "acima", "elevado", "inicial", "aberta", "fechada" };
 
     // Same order as CONFIG_COMMANDS
     enum class config_command_t : uint8_t

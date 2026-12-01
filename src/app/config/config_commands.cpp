@@ -118,6 +118,17 @@ namespace app::config
                 }
                 break;
 
+                case capture_target_t::above:
+                {
+                    if ( !has_number || number < 1 || number > core::config::TOWER_COUNT )
+                    {
+                        return false;
+                    }
+
+                    settings.above[ number - 1 ] = pose;
+                }
+                break;
+
                 case capture_target_t::raised:
                 {
                     settings.raised = pose;
@@ -155,7 +166,7 @@ namespace app::config
                 return;
             }
 
-            ui::error( F( "Uso: capturar torre 1-3 | nivel 1-3 0-1 | elevado | inicial | aberta | fechada" ) );
+            ui::error( F( "Uso: capturar torre 1-3 | nivel 1-3 0-1 | acima 1-3 | elevado | inicial | aberta | fechada" ) );
         }
 
         // A title goes before the first parameter of each group in the table

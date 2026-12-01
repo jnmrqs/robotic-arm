@@ -104,8 +104,8 @@ Um comando por linha, em minúsculas. Juntas: `base`, `ombro`, `cotovelo`, `garr
 | `inicio`                         |                                         Vai para a posição inicial |
 | `segurar`                        |                              Mantém o torque com o braço parado |
 | `relaxar`                        |                    Corta o sinal com o braço parado (padrão) |
-| `capturar <alvo>`                | `torre 1-3`, `nivel 1-3 0-1`, `elevado`, `inicial`, `aberta`, `fechada` |
-| `configurar [parte]`             |   Guia da Torre de Hanói: `poses`, `torres`, `garra`, `niveis` |
+| `capturar <alvo>`                | `torre 1-3`, `nivel 1-3 0-1`, `acima 1-3`, `elevado`, `inicial`, `aberta`, `fechada` |
+| `configurar [parte]`             |   Guia da Torre de Hanói: `poses`, `torres`, `garra`, `niveis`, `acima` |
 | `ok`, `pular`, `voltar`, `sair`  |                               Navegam no guia do `configurar` |
 | `listar`                         |                                         Mostra toda a configuração |
 | `set <nome> <valor>`             |                                 Altera um item, ex.: `set vel 25` |

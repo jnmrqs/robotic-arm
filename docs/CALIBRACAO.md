@@ -105,6 +105,20 @@ Sem sinal, os outros servos **não fazem força**:
 
 Juntas: `base`, `ombro`, `cotovelo`, `garra` (ou `b`, `o`, `c`, `g`).
 
+## Guia pelo Serial (`configurar`)
+
+`configurar` percorre as posições da Torre de Hanói, uma por vez. Para refazer só uma parte, use
+`configurar poses`, `configurar torres`, `configurar garra`, `configurar niveis` ou `configurar acima`.
+
+O guia **não move o braço**: posicione com os comandos de sempre e envie:
+
+- `ok`: guarda a posição atual e vai para o próximo passo.
+- `pular`: mantém o valor que já existe.
+- `voltar`: volta um passo.
+- `sair`: encerra o guia (o que já foi capturado continua valendo).
+
+No fim, envie `salvar`. Os limites e a velocidade não fazem parte do guia (veja o passo 1 abaixo).
+
 ## Passo a passo
 
 Faça nesta ordem e **sem os discos** até o passo 4.
@@ -193,22 +207,56 @@ Não continue fechando depois que o disco estiver preso: o servo fica forçando 
 - **Nível 0:** altura do disco de baixo.
 - **Nível 1:** altura de um disco em cima de outro.
 
-Os mesmos ângulos de ombro e cotovelo valem para as três torres.
+Os pinos não ficam à mesma distância do eixo do braço, então **cada torre tem os seus níveis**: são
+6 poses de ombro e cotovelo. O comando é `capturar nivel <torre> <nivel>`.
+
+Posições dos pinos na base de 22 x 29,5, a partir do canto inferior esquerdo, no formato (x; y),
+com x ao longo do lado de 29,5:
+
+| Torre | Posição |
+|-------|---------|
+| 1 | (2,3; 8) |
+| 2 | (15; 18) |
+| 3 | (27,3; 3) |
 
 Posicione a base em uma torre, vá para a pose elevada e desça **primeiro o cotovelo, depois o
-ombro**, que é a ordem usada pela sequência automática:
+ombro**, que é a ordem usada pela sequência automática. Os ângulos abaixo são só um exemplo:
 
 ```
 mover cotovelo 115
 mover ombro 100
-capturar nivel 0
+capturar nivel 1 0
 ```
 
-Volte para a pose elevada (primeiro o ombro, depois o cotovelo), coloque o segundo disco e repita
-para `capturar nivel 1`.
+Volte para a pose elevada (primeiro o ombro, depois o cotovelo), coloque o segundo disco e capture
+`capturar nivel 1 1`. Repita nas torres 2 e 3.
 
-Confira os níveis nas três torres. Se uma delas não alinhar, ajuste a posição física da torre ou o
-ângulo da base.
+Na **torre 2** os níveis têm outro significado, porque ela só recebe o disco menor:
+
+- **Nível 0** (`capturar nivel 2 0`): onde o `hanoi 3` pega o disco.
+- **Nível 1** (`capturar nivel 2 1`): onde o `hanoi 1` larga o disco.
+
+Capture os dois com o disco menor sozinho no pino da torre 2.
+
+### 6b. Acima do pino
+
+Depois de pegar um disco, o braço sobe e **fica no alto do pino**, com o disco já fora dele. Só
+então recua para a pose elevada e gira a base. Cada torre tem a sua pose: `capturar acima <torre>`.
+
+Desça até um nível da torre, feche a garra no disco e suba **primeiro o ombro, depois o cotovelo**,
+que é a ordem usada pela sequência automática, até o disco sair do pino:
+
+```
+mover ombro 85
+mover cotovelo 120
+capturar acima 1
+```
+
+Repita nas torres 2 e 3, ou use `configurar acima`. Sem calibrar, a pose acima do pino é igual à
+pose elevada, e o braço recua logo depois de pegar o disco, como antes.
+
+Quem já tinha os níveis gravados não os perde: eles são copiados para as três torres, e basta
+recapturar as que não alinharem.
 
 ### 7. Gravar
 
@@ -236,8 +284,27 @@ A sequência é:
 2. Disco maior: torre 1 para torre 3.
 3. Disco menor: torre 2 para torre 3.
 
+Para executar um movimento por vez, use `hanoi 1`, `hanoi 2` e `hanoi 3`, nessa ordem. Cada um tem a
+sua contagem, termina na posição inicial e espera os discos onde o movimento anterior os deixou. O
+braço não confere onde os discos estão.
+
 Depois de um `parar`, o braço fica onde está e continua energizado. Antes de enviar `inicio` ou
 `hanoi`, confira se o caminho está livre e recoloque os discos na torre 1.
+
+## Regular a compensação do `co`
+
+O comando `co140` leva o cotovelo a 140° e move o ombro no sentido contrário. `co.comp` define quanto
+o ombro anda, em porcentagem do que o cotovelo anda: com 100 os dois andam igual; com 90, o
+cotovelo anda 10° e o ombro 9°.
+
+1. Vá para uma posição de partida e faça um movimento grande o bastante para ver o erro, ex.: `co150`.
+2. Se o ombro compensou demais, diminua: `set co.comp 90`. Se compensou de menos, aumente:
+   `set co.comp 110`.
+3. Volte à mesma posição de partida e repita até ficar certo.
+4. Grave com `salvar`.
+
+Muitos movimentos pequenos seguidos acumulam arredondamento. Compare sempre com movimentos a partir
+da mesma posição.
 
 ## Executar automaticamente ao ligar
 
@@ -263,13 +330,16 @@ Para desativar: `set auto 0` e `salvar`. A contagem pode ser aumentada, por exem
 | `garra.aberta`, `garra.fechada` | Posições da garra | 0 a 180 |
 | `elevado.ombro`, `elevado.cotovelo` | Pose elevada | 0 a 180 |
 | `torre1`, `torre2`, `torre3` | Ângulo da base em cada torre | 0 a 180 |
-| `nivel0.ombro`, `nivel0.cotovelo` | Altura do disco de baixo | 0 a 180 |
-| `nivel1.ombro`, `nivel1.cotovelo` | Altura do disco de cima | 0 a 180 |
+| `t1.n0.ombro`, `t1.n0.cotovelo` | Torre 1, disco de baixo (idem `t2`, `t3`) | 0 a 180 |
+| `t1.n1.ombro`, `t1.n1.cotovelo` | Torre 1, disco de cima (idem `t2`, `t3`) | 0 a 180 |
+| `t1.acima.ombro`, `t1.acima.cotovelo` | Torre 1, acima do pino após pegar o disco (idem `t2`, `t3`) | 0 a 180 |
+| `t2.n0.*`, `t2.n1.*` | Torre 2: onde o `hanoi 3` pega (`n0`) e onde o `hanoi 1` larga (`n1`) | 0 a 180 |
 | `vel` | Milissegundos por grau (maior = mais lento) | 1 a 100 |
 | `pausa.garra` | Pausa após abrir ou fechar (ms) | 0 a 5000 |
 | `pausa.partida` | Pausa após ligar os servos (ms) | 0 a 10000 |
 | `pausa.seguranca` | Contagem antes da sequência (ms) | 1000 a 30000 |
 | `auto` | Executa a sequência ao ligar | 0 ou 1 |
+| `co.comp` | Compensação do ombro no `co` (%) | 0 a 200 |
 | `pino.base`, `pino.ombro`, `pino.cotovelo`, `pino.garra` | Pino de cada servo (vale após reiniciar) | 2 a 13, A0 a A5 |
 
 ## Problemas comuns

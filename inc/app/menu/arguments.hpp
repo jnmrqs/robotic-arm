@@ -13,6 +13,7 @@ namespace app::menu
     {
         const char *first;
         const char *second;
+        const char *third;
     };
 
     [[nodiscard]] bool equals( const char *word, const char *expected );

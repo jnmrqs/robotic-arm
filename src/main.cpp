@@ -5,6 +5,7 @@
 #include "core/movement/robot_arm.hpp"
 #include "app/menu/command_processor.hpp"
 #include "app/menu/serial_console.hpp"
+#include "app/menu/ui.hpp"
 #include "core/config/settings_store.hpp"
 
 namespace
@@ -23,7 +24,9 @@ void setup( )
     const bool has_saved_settings = core::config::settings_store::load( settings );
     arm.begin( );
 
-    Serial.println( has_saved_settings ? F( "Configuracao carregada da EEPROM" ) : F( "Usando configuracao padrao" ) );
+    app::menu::ui::banner( );
+    app::menu::ui::ok( has_saved_settings ? F( "Configuracao carregada da EEPROM" )
+                                          : F( "Usando configuracao padrao" ) );
     Serial.println( F( "Digite: ajuda" ) );
 
     if ( settings.auto_start )

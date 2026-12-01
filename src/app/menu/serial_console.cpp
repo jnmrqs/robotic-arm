@@ -2,8 +2,36 @@
 
 #include <string.h>
 
+#include "app/menu/ui.hpp"
+
 namespace app::menu
 {
+    namespace
+    {
+        // Tolerant on purpose: "PARAR" or "parar " must stop the arm too
+        bool is_stop_line( const char *line )
+        {
+            while ( *line == ' ' || *line == '\t' )
+            {
+                ++line;
+            }
+
+            const size_t length = strlen( serial_console::STOP_COMMAND );
+            if ( strncasecmp( line, serial_console::STOP_COMMAND, length ) != 0 )
+            {
+                return false;
+            }
+
+            line += length;
+            while ( *line == ' ' || *line == '\t' )
+            {
+                ++line;
+            }
+
+            return *line == '\0';
+        }
+    } // namespace
+
     char *serial_console::read_line( )
     {
         while ( Serial.available( ) )
@@ -27,7 +55,7 @@ namespace app::menu
             const bool is_usable = this->length > 0 && !this->overflowed;
             if ( this->overflowed )
             {
-                Serial.println( F( "Comando muito longo" ) );
+                ui::error( F( "Comando muito longo" ) );
             }
 
             this->buffer[ this->length ] = '\0';
@@ -51,13 +79,13 @@ namespace app::menu
             return false;
         }
 
-        if ( strcmp( line, STOP_COMMAND ) != 0 )
+        if ( !is_stop_line( line ) )
         {
-            Serial.println( F( "Em movimento: apenas 'parar' e aceito" ) );
+            ui::warn( F( "Em movimento: apenas 'parar' e aceito" ) );
             return false;
         }
 
-        Serial.println( F( "PARADA DE EMERGENCIA" ) );
+        ui::warn( F( "*** PARADA DE EMERGENCIA ***" ) );
         return true;
     }
 } // namespace app::menu

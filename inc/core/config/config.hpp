@@ -17,9 +17,9 @@ namespace core::config
     // If you change this, also update monitor_speed in platformio.ini
     constexpr uint32_t SERIAL_BAUD = 9600;
 
-    constexpr settings_t DEFAULT_SETTINGS{
+    constexpr settings_t DEFAULT_SETTINGS = {
         // Mechanical limits {lower, upper}: base, shoulder, elbow, gripper
-        { { 0, 180 }, { 40, 140 }, { 60, 160 }, { 90, 180 } },
+        { { 0, 190 }, { 40, 140 }, { 60, 160 }, { 90, 180 } },
 
         // Home pose: base, {shoulder, elbow}.
         // Do NOT use 180 on the elbow: the arm hits the end stop and the servo stalls
@@ -34,8 +34,12 @@ namespace core::config
         // Base angle of towers 1, 2 and 3
         { 160, 90, 20 },
 
-        // {shoulder, elbow} needed to reach a disk: level 0 (bottom), level 1 (top)
-        { { 100, 115 }, { 90, 125 } },
+        // {shoulder, elbow} needed to reach a disk, per tower: level 0 (bottom), level 1 (top)
+        {
+            { { 100, 115 }, { 90, 125 } }, // tower 1
+            { { 100, 115 }, { 90, 125 } }, // tower 2
+            { { 100, 115 }, { 90, 125 } }, // tower 3
+        },
 
         15,    // ms per degree: lower is faster
         300,   // pause after opening or closing the gripper (ms)
@@ -45,6 +49,12 @@ namespace core::config
 
         // Servo pins: base, shoulder, elbow, gripper
         { 4, 5, 6, 7 },
+
+        100, // "co" command: shoulder travel as a percentage of the elbow travel
+
+        // {shoulder, elbow} right above each pin after picking a disk. Equal to the raised pose
+        // until calibrated, so the arm retracts right away
+        { { 70, 130 }, { 70, 130 }, { 70, 130 } },
     };
 } // namespace core::config
 

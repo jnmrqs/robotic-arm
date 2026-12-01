@@ -48,10 +48,15 @@ namespace core::movement
 
         while ( this->current_angle != goal && !guard.is_stopped( ) )
         {
-            this->current_angle += ( goal > this->current_angle ) ? 1 : -1;
-            this->servo.write( this->current_angle );
+            step( goal > this->current_angle ? 1 : -1 );
             guard.wait( ms_per_degree );
         }
+    }
+
+    void servo_joint::step( int8_t direction )
+    {
+        this->current_angle += direction;
+        this->servo.write( this->current_angle );
     }
 
     uint8_t servo_joint::angle( ) const

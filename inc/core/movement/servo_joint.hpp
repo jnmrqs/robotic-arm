@@ -31,6 +31,9 @@ namespace core::movement
         /*! Moves one degree at a time, within the limits. Blocking until done or stopped. */
         void move_to( int target, uint16_t ms_per_degree, motion_guard &guard );
 
+        /*! Moves one degree (+1 or -1) without checking limits or waiting. The caller does both. */
+        void step( int8_t direction );
+
         /*! Last commanded angle, in degrees. */
         [[nodiscard]] uint8_t angle( ) const;
 

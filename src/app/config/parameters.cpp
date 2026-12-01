@@ -14,6 +14,8 @@ namespace app::config
 
 #define FLAG( name, field ) { name, offsetof( core::config::settings_t, field ), parameter_type_t::flag, 0, 1 }
 
+#define PERCENT( name, field ) { name, offsetof( core::config::settings_t, field ), parameter_type_t::percent, 0, 200 }
+
 // D2 to D13 and A0 to A5 (14 to 19). D0/D1 are the serial port, A6/A7 are input only
 #define PIN( name, field ) { name, offsetof( core::config::settings_t, field ), parameter_type_t::pin, 2, A5 }
 
@@ -39,15 +41,30 @@ namespace app::config
             ANGLE( "torre1", towers[ 0 ] ),
             ANGLE( "torre2", towers[ 1 ] ),
             ANGLE( "torre3", towers[ 2 ] ),
-            ANGLE( "nivel0.ombro", levels[ 0 ].shoulder ),
-            ANGLE( "nivel0.cotovelo", levels[ 0 ].elbow ),
-            ANGLE( "nivel1.ombro", levels[ 1 ].shoulder ),
-            ANGLE( "nivel1.cotovelo", levels[ 1 ].elbow ),
+            ANGLE( "t1.n0.ombro", levels[ 0 ][ 0 ].shoulder ),
+            ANGLE( "t1.n0.cotovelo", levels[ 0 ][ 0 ].elbow ),
+            ANGLE( "t1.n1.ombro", levels[ 0 ][ 1 ].shoulder ),
+            ANGLE( "t1.n1.cotovelo", levels[ 0 ][ 1 ].elbow ),
+            ANGLE( "t2.n0.ombro", levels[ 1 ][ 0 ].shoulder ),
+            ANGLE( "t2.n0.cotovelo", levels[ 1 ][ 0 ].elbow ),
+            ANGLE( "t2.n1.ombro", levels[ 1 ][ 1 ].shoulder ),
+            ANGLE( "t2.n1.cotovelo", levels[ 1 ][ 1 ].elbow ),
+            ANGLE( "t3.n0.ombro", levels[ 2 ][ 0 ].shoulder ),
+            ANGLE( "t3.n0.cotovelo", levels[ 2 ][ 0 ].elbow ),
+            ANGLE( "t3.n1.ombro", levels[ 2 ][ 1 ].shoulder ),
+            ANGLE( "t3.n1.cotovelo", levels[ 2 ][ 1 ].elbow ),
+            ANGLE( "t1.acima.ombro", above[ 0 ].shoulder ),
+            ANGLE( "t1.acima.cotovelo", above[ 0 ].elbow ),
+            ANGLE( "t2.acima.ombro", above[ 1 ].shoulder ),
+            ANGLE( "t2.acima.cotovelo", above[ 1 ].elbow ),
+            ANGLE( "t3.acima.ombro", above[ 2 ].shoulder ),
+            ANGLE( "t3.acima.cotovelo", above[ 2 ].elbow ),
             TIME( "vel", ms_per_degree, 1, 100 ),
             TIME( "pausa.garra", gripper_delay_ms, 0, 5000 ),
             TIME( "pausa.partida", startup_delay_ms, 0, 10000 ),
             TIME( "pausa.seguranca", safety_delay_ms, 1000, 30000 ),
             FLAG( "auto", auto_start ),
+            PERCENT( "co.comp", coupling_percent ),
             PIN( "pino.base", pins[ 0 ] ),
             PIN( "pino.ombro", pins[ 1 ] ),
             PIN( "pino.cotovelo", pins[ 2 ] ),

@@ -78,13 +78,15 @@ namespace core::config
         uint8_t     gripper_closed;
         arm_pose_t  raised;
         uint8_t     towers[ TOWER_COUNT ];
-        arm_pose_t  levels[ LEVEL_COUNT ];
+        arm_pose_t  levels[ TOWER_COUNT ][ LEVEL_COUNT ]; // per tower: they are not equally far
         uint16_t    ms_per_degree;
         uint16_t    gripper_delay_ms;
         uint16_t    startup_delay_ms;
         uint16_t    safety_delay_ms;
         bool        auto_start;
         uint8_t     pins[ JOINT_COUNT ]; // only applied on startup
+        uint8_t     coupling_percent;    // shoulder travel per elbow travel in "co", 100 = equal
+        arm_pose_t  above[ TOWER_COUNT ]; // per tower: holding a disk just lifted off the pin
     };
 } // namespace core::config
 

@@ -7,6 +7,7 @@
 #ifndef INC_APP_MENU_COMMAND_PROCESSOR_HPP
 #define INC_APP_MENU_COMMAND_PROCESSOR_HPP
 
+#include "app/config/setup_wizard.hpp"
 #include "app/menu/serial_console.hpp"
 #include "core/movement/robot_arm.hpp"
 #include "core/config/settings.hpp"
@@ -26,6 +27,7 @@ namespace app::menu
         core::config::settings_t  &settings;
         core::movement::robot_arm &arm;
         serial_console            &console;
+        app::config::setup_wizard  wizard;
     };
 } // namespace app::menu
 

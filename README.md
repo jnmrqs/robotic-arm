@@ -56,8 +56,8 @@ braco-robotico/
 │   │   └── config/         # config, settings, settings_store
 │   └── app/                # comportamento e interface
 │       ├── movement/       # movement_commands, hanoi
-│       ├── config/         # config_commands, parameters
-│       └── menu/           # serial_console, arguments, command_processor
+│       ├── config/         # config_commands, parameters, setup_wizard
+│       └── menu/           # serial_console, arguments, command_processor, ui
 ├── docs/
 └── platformio.ini
 ```
@@ -96,18 +96,23 @@ Um comando por linha, em minúsculas. Juntas: `base`, `ombro`, `cotovelo`, `garr
 | :------------------------------- | -------------------------------------------------------------: |
 | `ajuda`                          |                                               Lista os comandos |
 | `b120`, `o85`, `c150`, `g140`    |                                        Atalho para mover a junta |
+| `co140`                          |          Cotovelo vai ao ângulo; ombro compensa ao contrário |
+| `set co.comp 90`                 |     Regula a compensação: ombro anda 90% do cotovelo (0 a 200) |
 | `mover <junta> <angulo>`         |                                        Move a junta para o ângulo |
 | `passo <junta> <valor>`          |                                    Ajuste fino, ex.: `passo ombro -2` |
 | `p` ou `status`                  |                                          Mostra os ângulos atuais |
 | `inicio`                         |                                         Vai para a posição inicial |
 | `segurar`                        |                              Mantém o torque com o braço parado |
 | `relaxar`                        |                    Corta o sinal com o braço parado (padrão) |
-| `capturar <alvo>`                | `torre 1-3`, `nivel 0-1`, `elevado`, `inicial`, `aberta`, `fechada` |
+| `capturar <alvo>`                | `torre 1-3`, `nivel 1-3 0-1`, `acima 1-3`, `elevado`, `inicial`, `aberta`, `fechada` |
+| `configurar [parte]`             |   Guia da Torre de Hanói: `poses`, `torres`, `garra`, `niveis`, `acima` |
+| `ok`, `pular`, `voltar`, `sair`  |                               Navegam no guia do `configurar` |
 | `listar`                         |                                         Mostra toda a configuração |
 | `set <nome> <valor>`             |                                 Altera um item, ex.: `set vel 25` |
 | `salvar` / `carregar`            |                                              Grava ou lê a EEPROM |
 | `padrao`                         |                    Volta aos valores de fábrica (use `salvar` depois) |
-| `hanoi`                          |                                   Executa a Torre de Hanói |
+| `hanoi`                          |                          Executa a Torre de Hanói completa |
+| `hanoi 1`, `hanoi 2`, `hanoi 3`  |             Executa só um movimento da sequência, na ordem |
 | `parar`                          |                                          **Parada de emergência** |
 
 ## Segurança

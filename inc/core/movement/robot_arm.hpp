@@ -28,6 +28,13 @@ namespace core::movement
         void                  move_joint( core::config::joint_id_t id, int angle );
         [[nodiscard]] uint8_t angle_of( core::config::joint_id_t id ) const;
 
+        /*!
+         * Moves the elbow to @p elbow_target while the shoulder travels in the opposite direction,
+         * both at once. The shoulder travels coupling_percent of the elbow travel.
+         * Stops early if either one reaches its limit.
+         */
+        void move_elbow_and_shoulder( int elbow_target );
+
         void move_disk( core::config::disk_position_t from, core::config::disk_position_t to );
 
         /*! true keeps all servos powered while idle; false (default) releases all but the gripper. */
@@ -45,7 +52,8 @@ namespace core::movement
         void move_gripper( uint8_t angle );
         void raise( );                                   // up and retracted, safe to rotate
         void go_to_tower( core::config::tower_t tower ); // rotates the base with the arm raised
-        void lower_to( core::config::level_t level );    // extends and lowers to the level
+        void lower_to( core::config::disk_position_t position ); // extends and lowers to the disk
+        void lift_above( core::config::tower_t tower );          // lifts the disk off the pin
         void pick_disk( core::config::disk_position_t position );
         void place_disk( core::config::disk_position_t position );
 
